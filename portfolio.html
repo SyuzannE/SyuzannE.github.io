@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syuzanna Ghazaryan — Content Samples</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --paper: #f5f0e8;
+    --rust: #b5400a;
+    --rust-light: #e8cbb8;
+    --muted: #7a6e62;
+    --line: #d6cfc4;
+    --card: #fffcf7;
+    --tag-bg: #ede8df;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 80px 60px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .header-left .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  header h1 em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  .header-right {
+    text-align: right;
+    padding-bottom: 8px;
+  }
+
+  .header-right p {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 2;
+    letter-spacing: 0.05em;
+  }
+
+  .header-right a {
+    color: var(--rust);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rust-light);
+    transition: border-color 0.2s;
+  }
+  .header-right a:hover { border-color: var(--rust); }
+
+  /* ── INTRO ── */
+  .intro {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 60px 0;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.15s forwards;
+  }
+
+  .intro p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2.2vw, 24px);
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 680px;
+    line-height: 1.6;
+  }
+
+  .intro p strong {
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    max-width: 1100px;
+    margin: 80px auto 0;
+    padding: 0 60px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.25s forwards;
+  }
+
+  .section-label span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ── CASE STUDY CARDS ── */
+  .cases {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 60px 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .case {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .case:nth-child(1) { animation: fadeUp 0.7s ease 0.3s forwards; }
+  .case:nth-child(2) { animation: fadeUp 0.7s ease 0.45s forwards; }
+  .case:nth-child(3) { animation: fadeUp 0.7s ease 0.6s forwards; }
+
+  .case:hover {
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+
+  .case-header {
+    padding: 40px 48px 32px;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .case-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .case-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(22px, 3vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .case-header h2 em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  .case-subtitle {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .case-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    color: var(--muted);
+    border-radius: 2px;
+  }
+
+  .tag.accent {
+    background: var(--rust);
+    color: white;
+  }
+
+  /* ── CASE BODY ── */
+  .case-body {
+    padding: 40px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .case-body.three-col {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+  }
+
+  .case-body.full {
+    grid-template-columns: 1fr;
+  }
+
+  /* ── VISUAL BLOCKS ── */
+  .visual-block {
+    background: var(--tag-bg);
+    border-radius: 4px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .visual-block.dark {
+    background: var(--ink);
+    color: white;
+  }
+
+  .visual-block.rust {
+    background: var(--rust);
+    color: white;
+  }
+
+  .block-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .visual-block.dark .block-label,
+  .visual-block.rust .block-label {
+    color: rgba(255,255,255,0.5);
+  }
+
+  .block-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 12px;
+  }
+
+  .block-body {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .visual-block.dark .block-body,
+  .visual-block.rust .block-body {
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .flow-step:last-child { border-bottom: none; }
+
+  .flow-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--rust);
+    min-width: 24px;
+    padding-top: 2px;
+  }
+
+  .flow-content strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 3px;
+  }
+
+  .flow-content span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .flow-arrow {
+    text-align: center;
+    color: var(--rust);
+    font-size: 18px;
+    padding: 4px 0;
+    opacity: 0.4;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .compare-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 0 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .compare-table td {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .compare-table td:first-child {
+    font-weight: 500;
+    width: 35%;
+    padding-right: 16px;
+  }
+
+  .compare-table tr:last-child td { border-bottom: none; }
+
+  .check { color: #2ecc71; font-size: 14px; }
+  .cross { color: #e74c3c; font-size: 14px; }
+
+  /* ── STAT BLOCKS ── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .stat {
+    background: var(--tag-bg);
+    padding: 20px;
+    border-radius: 3px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--rust);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* ── PIPELINE VISUAL ── */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .pipe-step {
+    flex: 1;
+    min-width: 80px;
+    text-align: center;
+    padding: 20px 12px;
+    background: var(--tag-bg);
+    border-radius: 3px;
+    position: relative;
+  }
+
+  .pipe-step.highlight {
+    background: var(--rust);
+    color: white;
+  }
+
+  .pipe-icon {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .pipe-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  .pipe-tech {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .pipe-step.highlight .pipe-tech {
+    color: rgba(255,255,255,0.7);
+  }
+
+  .pipe-arrow {
+    font-size: 16px;
+    color: var(--rust);
+    padding: 0 4px;
+    opacity: 0.5;
+  }
+
+  /* ── HCI PRINCIPLES ── */
+  .principle {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .principle:last-child { border-bottom: none; }
+
+  .principle-icon {
+    font-size: 18px;
+    padding-top: 2px;
+  }
+
+  .principle strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .principle span {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── QUOTE BLOCK ── */
+  .quote-block {
+    padding: 32px 48px;
+    border-top: 1px solid var(--line);
+    background: var(--tag-bg);
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    line-height: 0.7;
+    color: var(--rust);
+    opacity: 0.3;
+    flex-shrink: 0;
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .quote-source {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    font-style: normal;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 40px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  footer a {
+    color: var(--rust);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rust-light);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    header, .intro, .section-label, .cases, footer {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    header { grid-template-columns: 1fr; }
+    .header-right { text-align: left; margin-top: 24px; }
+    .case-header { grid-template-columns: 1fr; }
+    .case-tags { justify-content: flex-start; }
+    .case-body, .case-body.three-col { grid-template-columns: 1fr; gap: 20px; }
+    .case-header, .case-body, .quote-block { padding: 24px; }
+    .pipeline { gap: 4px; }
+    .pipe-arrow { display: none; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <p class="eyebrow">Content Sample Portfolio</p>
+    <h1>Syuzanna<br><em>Ghazaryan</em></h1>
+  </div>
+  <div class="header-right">
+    <p>Yerevan, Armenia</p>
+    <p><a href="https://github.com/SyuzannE/SeniorAssistant">github.com/SyuzannE</a></p>
+    <p>I22.Ghazaryan.Syuzanna@etud.ufar.am</p>
+    <p>+374 91 023032</p>
+  </div>
+</header>
+
+<!-- INTRO -->
+<div class="intro">
+  <p>Three examples of me taking something <strong>technically complex</strong> and making it <strong>immediately clear</strong> — through structure, visual thinking, and plain language.</p>
+</div>
+
+<!-- SECTION LABEL -->
+<div class="section-label">
+  <span>Case Studies</span>
+</div>
+
+<!-- CASES -->
+<div class="cases">
+
+  <!-- ── CASE 1: HOW THE AI ASSISTANT WORKS ── -->
+  <div class="case">
+    <div class="case-header">
+      <div>
+        <p class="case-number">01 — Technical Explainer</p>
+        <h2>How a <em>Voice AI</em> Actually Works<br>in Under 2 Minutes</h2>
+        <p class="case-subtitle">Breaking down a 5-API pipeline for a non-technical audience</p>
+      </div>
+      <div class="case-tags">
+        <span class="tag accent">AI Tools</span>
+        <span class="tag">ElevenLabs</span>
+        <span class="tag">Deepgram</span>
+        <span class="tag">OpenAI</span>
+      </div>
+    </div>
+
+    <div class="case-body">
+      <div>
+        <div class="block-label">The pipeline — simplified</div>
+        <div class="pipeline" style="gap:0; flex-direction:column; align-items:stretch;">
+          <div class="flow">
+            <div class="flow-step">
+              <span class="flow-num">🎤</span>
+              <div class="flow-content">
+                <strong>Senior speaks</strong>
+                <span>"Good morning — what's on today?"</span>
+              </div>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">01</span>
+              <div class="flow-content">
+                <strong>Deepgram transcribes the audio</strong>
+                <span>Speech → text in ~1.2 seconds. Optimized for slow, natural speech patterns.</span>
+              </div>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">02</span>
+              <div class="flow-content">
+                <strong>GPT-3 generates a response</strong>
+                <span>The text is sent to OpenAI. A warm, context-aware reply comes back in ~0.7 seconds.</span>
+              </div>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">03</span>
+              <div class="flow-content">
+                <strong>ElevenLabs speaks it aloud</strong>
+                <span>The reply is converted to natural-sounding voice. Not robotic — genuinely warm. ~1.9 seconds.</span>
+              </div>
+            </div>
+            <div class="flow-step" style="border:none">
+              <span class="flow-num">🔊</span>
+              <div class="flow-content">
+                <strong>Pygame plays audio + Taipy updates the screen</strong>
+                <span>The conversation appears live in the browser simultaneously.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="visual-block dark">
+          <div class="block-label">Why not just use Siri or Alexa?</div>
+          <div class="block-title">Control over the experience</div>
+          <div class="block-body">Off-the-shelf assistants are built for general audiences. Aria's system prompt is tuned specifically for elderly users — gentler, slower-paced, always offering a next step. You can't do that with Siri.</div>
+        </div>
+
+        <div class="visual-block rust">
+          <div class="block-label">The key design insight</div>
+          <div class="block-title">Total time: ~4 seconds</div>
+          <div class="block-body">From speaking to hearing Aria's response takes roughly 4 seconds. For elderly users, this feels responsive — not instant like a tap, but natural like a conversation. The pacing was a deliberate choice.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <div class="quote-mark">"</div>
+      <div>
+        <div class="quote-text">Senior Andranik: good morning jarvis — Aria: Good morning, Senior Andranik! How can I assist you today?</div>
+        <div class="quote-source">— Actual output from the running assistant · github.com/SyuzannE/SeniorAssistant</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CASE 2: WHY SOCIAL ISOLATION IS A DESIGN PROBLEM ── -->
+  <div class="case">
+    <div class="case-header">
+      <div>
+        <p class="case-number">02 — Research Synthesis</p>
+        <h2>Social Isolation Is a<br><em>Design Problem,</em> Not a Medical One</h2>
+        <p class="case-subtitle">What 6 weeks of user research taught us about elderly loneliness</p>
+      </div>
+      <div class="case-tags">
+        <span class="tag accent">User Research</span>
+        <span class="tag">HCI</span>
+        <span class="tag">Empathy Mapping</span>
+      </div>
+    </div>
+
+    <div class="case-body three-col">
+      <div>
+        <div class="block-label">What we assumed</div>
+        <div style="padding: 24px; background: var(--tag-bg); border-radius: 3px; height: 100%;">
+          <p style="font-size:13.5px; color:var(--muted); line-height:1.8;">
+            That seniors were isolated because of <strong style="color:var(--ink)">health issues</strong>.<br><br>
+            That the solution was <strong style="color:var(--ink)">more care workers</strong>.<br><br>
+            That technology would <strong style="color:var(--ink)">confuse</strong> them.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="block-label">What the data showed</div>
+        <div style="padding: 24px; background: var(--ink); border-radius: 3px; height: 100%; color: white;">
+          <div class="stat-grid" style="gap:10px;">
+            <div class="stat" style="background:rgba(255,255,255,0.08);">
+              <div class="stat-num" style="font-size:32px;">65%</div>
+              <div class="stat-label" style="color:rgba(255,255,255,0.6);">Dissatisfied with social support</div>
+            </div>
+            <div class="stat" style="background:rgba(255,255,255,0.08);">
+              <div class="stat-num" style="font-size:32px;">#1</div>
+              <div class="stat-label" style="color:rgba(255,255,255,0.6);">Barrier: no transport, not health</div>
+            </div>
+            <div class="stat" style="background:rgba(181,64,10,0.4);">
+              <div class="stat-num" style="font-size:32px; color:var(--rust-light);">✓</div>
+              <div class="stat-label" style="color:rgba(255,255,255,0.6);">Seniors WANT technology — if it's simple</div>
+            </div>
+            <div class="stat" style="background:rgba(255,255,255,0.08);">
+              <div class="stat-num" style="font-size:32px;">20%</div>
+              <div class="stat-label" style="color:rgba(255,255,255,0.6);">Only satisfied with current options</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="block-label">What we built instead</div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="principle">
+            <span class="principle-icon">🚌</span>
+            <div>
+              <strong>Remove the transport barrier</strong>
+              <span>Smart Bus with door-to-door, voice booking. No app required.</span>
+            </div>
+          </div>
+          <div class="principle">
+            <span class="principle-icon">🤖</span>
+            <div>
+              <strong>Make tech invisible</strong>
+              <span>Aria handles everything via voice. No login, no menus, no confusion.</span>
+            </div>
+          </div>
+          <div class="principle">
+            <span class="principle-icon">🏛️</span>
+            <div>
+              <strong>Design for dignity</strong>
+              <span>Community spaces, not care facilities. Social by design, not by obligation.</span>
+            </div>
+          </div>
+          <div class="principle" style="border:none">
+            <span class="principle-icon">📱</span>
+            <div>
+              <strong>Web as backup, not primary</strong>
+              <span>Phone call → secure link. No forced registration page.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <div class="quote-mark">"</div>
+      <div>
+        <div class="quote-text">It's never too late to find your purpose and connect with others.</div>
+        <div class="quote-source">— Andranik, 70, retired teacher · Persona developed from user interviews</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CASE 3: AI TOOLS EXPLAINER ── -->
+  <div class="case">
+    <div class="case-header">
+      <div>
+        <p class="case-number">03 — Tool Explainer</p>
+        <h2>The <em>4 AI Tools</em> That Actually<br>Matter for Content Creators</h2>
+        <p class="case-subtitle">What each one does, when to use it, and where it breaks</p>
+      </div>
+      <div class="case-tags">
+        <span class="tag accent">AI Literacy</span>
+        <span class="tag">Midjourney</span>
+        <span class="tag">ElevenLabs</span>
+        <span class="tag">HeyGen</span>
+      </div>
+    </div>
+
+    <div class="case-body">
+      <div>
+        <div class="block-label">Tool comparison</div>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Best for</th>
+              <th>Watch out for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Midjourney</td>
+              <td style="font-size:13px; color:var(--muted);">Concept visuals, mood boards, brief headers. Generates in seconds.</td>
+              <td style="font-size:13px; color:var(--muted);">Hands, text in images, exact likeness reproduction.</td>
+            </tr>
+            <tr>
+              <td>ElevenLabs</td>
+              <td style="font-size:13px; color:var(--muted);">Voiceovers for briefs and explainer videos. Sounds genuinely human.</td>
+              <td style="font-size:13px; color:var(--muted);">Long scripts drift in tone. Break into paragraphs.</td>
+            </tr>
+            <tr>
+              <td>HeyGen</td>
+              <td style="font-size:13px; color:var(--muted);">AI avatar videos for project briefs without a camera or studio.</td>
+              <td style="font-size:13px; color:var(--muted);">Lip sync lags on fast speech. Speak slowly in scripts.</td>
+            </tr>
+            <tr>
+              <td>ChatGPT</td>
+              <td style="font-size:13px; color:var(--muted);">First-draft scripts, brief structures, reformatting content.</td>
+              <td style="font-size:13px; color:var(--muted);">Generic output without a strong prompt. Always rewrite.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="visual-block">
+          <div class="block-label">The workflow I'd use for a Wirestock brief</div>
+          <div class="flow">
+            <div class="flow-step">
+              <span class="flow-num">①</span>
+              <div class="flow-content">
+                <strong>ChatGPT → brief structure + script</strong>
+                <span>Define the creative direction and key creator instructions</span>
+              </div>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">②</span>
+              <div class="flow-content">
+                <strong>Midjourney → visual reference board</strong>
+                <span>Show creators the aesthetic target, not just describe it</span>
+              </div>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">③</span>
+              <div class="flow-content">
+                <strong>ElevenLabs → voiceover from script</strong>
+                <span>Warm, clear narration — consistent across all briefs</span>
+              </div>
+            </div>
+            <div class="flow-step" style="border:none">
+              <span class="flow-num">④</span>
+              <div class="flow-content">
+                <strong>HeyGen or CapCut → final video brief</strong>
+                <span>Assemble visuals + voice into a 60–90 second creator brief</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-block rust">
+          <div class="block-label">Why this matters for Wirestock</div>
+          <div class="block-body">Wirestock's creators are global. A well-produced 90-second video brief with AI voiceover and concept visuals communicates intent faster — and more accurately — than a written document alone. AI tools don't replace the brief writer. They amplify what a good brief can do.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Syuzanna Ghazaryan · Yerevan, Armenia · 2025</p>
+  <p>
+    <a href="https://github.com/SyuzannE/SeniorAssistant">GitHub</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.figma.com/proto/Bveqqy4Nn0SfUoR0ARjEVB/Untitled?nodeid=6-2&t=lzhhjAVlM9wNCHYl-1">Figma Prototype</a>
+    &nbsp;·&nbsp;
+    <a href="https://youtu.be/sT0m93JYH_Q">Project Video</a>
+  </p>
+</footer>
+
+</body>
+</html>
